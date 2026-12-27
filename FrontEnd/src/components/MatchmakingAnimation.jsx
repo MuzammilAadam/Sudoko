@@ -30,8 +30,39 @@ export function SudokuSearchGrid() {
   }, []);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', margin: '20px 0' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', margin: '20px 0', position: 'relative' }}>
+      {/* Radar Pulse Rings */}
       <div
+        style={{
+          position: 'absolute',
+          top: '35%',
+          left: '50%',
+          transform: 'translate(-50%, -50%)',
+          width: '200px',
+          height: '200px',
+          borderRadius: '50%',
+          border: '2px dashed rgba(255, 60, 172, 0.3)',
+          animation: 'pulse-glow 2.5s ease-in-out infinite',
+          pointerEvents: 'none',
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          top: '35%',
+          left: '50%',
+          transform: 'translate(-50%, -50%)',
+          width: '260px',
+          height: '260px',
+          borderRadius: '50%',
+          border: '1.5px dotted rgba(37, 99, 235, 0.2)',
+          animation: 'floatRotate 8s linear infinite',
+          pointerEvents: 'none',
+        }}
+      />
+
+      <div
+        className="neo-card"
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(3, 48px)',
@@ -40,8 +71,10 @@ export function SudokuSearchGrid() {
           padding: '10px',
           background: '#FFFBF0',
           border: '3px solid #0A0A0A',
-          borderRadius: '12px',
-          boxShadow: '5px 5px 0 #0A0A0A',
+          borderRadius: '14px',
+          boxShadow: '6px 6px 0 #0A0A0A',
+          position: 'relative',
+          zIndex: 1,
         }}
       >
         {cells.map((cell, index) => {
@@ -59,15 +92,15 @@ export function SudokuSearchGrid() {
                 fontWeight: 800,
                 fontSize: '1.25rem',
                 border: '2px solid #0A0A0A',
-                borderRadius: '6px',
+                borderRadius: '8px',
                 background: isScanning
                   ? '#FFD60A'
                   : cell.isClue
                   ? '#FFFFFF'
                   : '#F5EED8',
                 color: '#0A0A0A',
-                transform: isScanning ? 'scale(1.08)' : 'scale(1)',
-                boxShadow: isScanning ? '2px 2px 0 #0A0A0A' : 'none',
+                transform: isScanning ? 'scale(1.1) translateY(-2px)' : 'scale(1)',
+                boxShadow: isScanning ? '3px 3px 0 #0A0A0A' : 'none',
                 transition: 'all 0.18s ease-in-out',
                 position: 'relative',
               }}
@@ -75,7 +108,7 @@ export function SudokuSearchGrid() {
               {cell.isClue ? (
                 cell.num
               ) : isScanning ? (
-                <span style={{ fontSize: '10px', color: '#6B7280', fontWeight: 700 }}>?</span>
+                <span style={{ fontSize: '12px', color: '#6B7280', fontWeight: 800 }}>?</span>
               ) : (
                 ''
               )}
@@ -84,37 +117,42 @@ export function SudokuSearchGrid() {
         })}
       </div>
 
-      {/* Subtle pulse scanner bar */}
+      {/* Subtle pulse scanner bar with loading dots */}
       <div
         style={{
           display: 'flex',
           alignItems: 'center',
           gap: '8px',
-          marginTop: '16px',
+          marginTop: '20px',
+          zIndex: 1,
         }}
       >
         <div
           style={{
-            width: '8px',
-            height: '8px',
+            width: '10px',
+            height: '10px',
             borderRadius: '50%',
             background: '#22C55E',
-            border: '1.5px solid #0A0A0A',
-            boxShadow: '0 0 8px #22C55E',
+            border: '2px solid #0A0A0A',
             animation: 'ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite',
           }}
         />
         <span
           style={{
             fontFamily: "'Space Mono', monospace",
-            fontSize: '12px',
-            fontWeight: 800,
+            fontSize: '13px',
+            fontWeight: 900,
             letterSpacing: '1px',
             textTransform: 'uppercase',
-            color: '#4B5563',
+            color: '#0A0A0A',
+            display: 'inline-flex',
+            alignItems: 'center',
           }}
         >
-          SCANNING FOR PLAYERS...
+          SCANNING FOR PLAYERS
+          <span className="loading-dot" style={{ display: 'inline-block', width: '4px', height: '4px', background: '#0A0A0A', borderRadius: '50%', marginLeft: '4px' }}></span>
+          <span className="loading-dot" style={{ display: 'inline-block', width: '4px', height: '4px', background: '#0A0A0A', borderRadius: '50%', marginLeft: '3px' }}></span>
+          <span className="loading-dot" style={{ display: 'inline-block', width: '4px', height: '4px', background: '#0A0A0A', borderRadius: '50%', marginLeft: '3px' }}></span>
         </span>
       </div>
     </div>
@@ -130,18 +168,19 @@ export function MatchFoundTransition({ currentUsername, opponent }) {
 
   return (
     <div
-      className="animate-bounce-in"
+      className="anim-fade-up"
       style={{
         padding: '28px 20px',
         textAlign: 'center',
         background: '#FFFBF0',
-        borderRadius: '12px',
-        border: '3px solid #0A0A0A',
-        boxShadow: '6px 6px 0 #0A0A0A',
+        borderRadius: '16px',
+        border: '3.5px solid #0A0A0A',
+        boxShadow: '8px 8px 0 #0A0A0A',
       }}
     >
       {/* Top Badge */}
       <div
+        className="anim-bounce-in"
         style={{
           display: 'inline-flex',
           alignItems: 'center',
@@ -151,7 +190,7 @@ export function MatchFoundTransition({ currentUsername, opponent }) {
           border: '2px solid #0A0A0A',
           padding: '4px 14px',
           borderRadius: '20px',
-          fontWeight: 800,
+          fontWeight: 900,
           fontSize: '12px',
           fontFamily: "'Space Mono', monospace",
           boxShadow: '3px 3px 0 #0A0A0A',
@@ -171,7 +210,7 @@ export function MatchFoundTransition({ currentUsername, opponent }) {
           letterSpacing: '0.5px',
         }}
       >
-        MATCH FOUND
+        MATCH FOUND!
       </h2>
 
       <p style={{ color: '#4B5563', fontSize: '14px', fontWeight: 700, margin: '0 0 24px 0' }}>
@@ -191,14 +230,15 @@ export function MatchFoundTransition({ currentUsername, opponent }) {
       >
         {/* Player 1 Card (You) */}
         <div
+          className="anim-fade-up anim-delay-1"
           style={{
             flex: '1 1 200px',
             maxWidth: '240px',
             background: 'white',
             border: '3px solid #0A0A0A',
-            borderRadius: '12px',
+            borderRadius: '14px',
             padding: '16px',
-            boxShadow: '4px 4px 0 #0A0A0A',
+            boxShadow: '5px 5px 0 #0A0A0A',
             textAlign: 'center',
           }}
         >
@@ -257,19 +297,20 @@ export function MatchFoundTransition({ currentUsername, opponent }) {
 
         {/* VS Badge */}
         <div
+          className="anim-float-rotate"
           style={{
-            width: '54px',
-            height: '54px',
+            width: '58px',
+            height: '58px',
             borderRadius: '50%',
             background: '#FFD60A',
-            border: '3px solid #0A0A0A',
+            border: '3.5px solid #0A0A0A',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             boxShadow: '4px 4px 0 #0A0A0A',
             fontFamily: "'Space Mono', monospace",
             fontWeight: 900,
-            fontSize: '1.3rem',
+            fontSize: '1.35rem',
             color: '#0A0A0A',
             flexShrink: 0,
           }}
@@ -279,14 +320,15 @@ export function MatchFoundTransition({ currentUsername, opponent }) {
 
         {/* Player 2 Card (Opponent) */}
         <div
+          className="anim-fade-up anim-delay-2"
           style={{
             flex: '1 1 200px',
             maxWidth: '240px',
             background: 'white',
             border: '3px solid #0A0A0A',
-            borderRadius: '12px',
+            borderRadius: '14px',
             padding: '16px',
-            boxShadow: '4px 4px 0 #0A0A0A',
+            boxShadow: '5px 5px 0 #0A0A0A',
             textAlign: 'center',
           }}
         >
@@ -347,7 +389,7 @@ export function MatchFoundTransition({ currentUsername, opponent }) {
       {/* Preparing Puzzle Section */}
       <div
         style={{
-          borderTop: '2px dashed #0A0A0A',
+          borderTop: '2.5px dashed #0A0A0A',
           paddingTop: '20px',
           display: 'flex',
           flexDirection: 'column',
@@ -366,7 +408,7 @@ export function MatchFoundTransition({ currentUsername, opponent }) {
             color: '#0A0A0A',
           }}
         >
-          <Sparkles size={16} color="#FFD60A" /> Preparing the puzzle...
+          <Sparkles size={16} color="#FFD60A" className="anim-float" /> Preparing the puzzle...
         </div>
 
         {/* Small ready grid */}
@@ -378,13 +420,14 @@ export function MatchFoundTransition({ currentUsername, opponent }) {
             padding: '6px',
             background: 'white',
             border: '2px solid #0A0A0A',
-            borderRadius: '6px',
-            boxShadow: '2px 2px 0 #0A0A0A',
+            borderRadius: '8px',
+            boxShadow: '3px 3px 0 #0A0A0A',
           }}
         >
           {readyGrid.map((val, idx) => (
             <div
               key={idx}
+              className="anim-fade-in"
               style={{
                 width: '28px',
                 height: '28px',
@@ -396,6 +439,7 @@ export function MatchFoundTransition({ currentUsername, opponent }) {
                 fontWeight: 800,
                 background: '#FFFBF0',
                 border: '1px solid #0A0A0A',
+                animationDelay: `${idx * 40}ms`,
               }}
             >
               {val}

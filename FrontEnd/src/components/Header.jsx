@@ -72,7 +72,7 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
 
         {/* ── Left: Brand Logo & Icon ── */}
-        <Link to="/" className="flex items-center gap-3 no-underline group">
+        <Link to="/" className="flex items-center gap-3 no-underline group anim-fade-down">
           <div
             style={{
               width: '42px',
@@ -87,6 +87,7 @@ export default function Header() {
               transition: 'transform 0.1s ease',
             }}
             className="group-hover:translate-x-[-1px] group-hover:translate-y-[-1px]"
+            title="SUDOKU Arena"
           >
             <Grid3x3 size={24} color="#0A0A0A" strokeWidth={2.5} />
           </div>
@@ -139,6 +140,7 @@ export default function Header() {
                 key={item.path}
                 to={item.path}
                 style={{
+                  position: 'relative',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px',
@@ -172,6 +174,20 @@ export default function Header() {
               >
                 <Icon size={16} color="#0A0A0A" strokeWidth={2.5} />
                 <span>{item.label}</span>
+                {isActive && (
+                  <div style={{
+                    position: 'absolute',
+                    bottom: '-8px',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    width: '6px',
+                    height: '6px',
+                    borderRadius: '50%',
+                    background: item.color,
+                    border: '1.5px solid #0A0A0A',
+                    animation: 'pulse-glow 1.5s ease-in-out infinite',
+                  }} />
+                )}
               </Link>
             );
           })}
@@ -267,6 +283,7 @@ export default function Header() {
                     }}
                   >
                     <div
+                      className="anim-bounce-in"
                       style={{
                         width: '32px',
                         height: '32px',
@@ -393,7 +410,7 @@ export default function Header() {
             flexDirection: 'column',
             gap: '10px',
           }}
-          className="lg:hidden"
+          className="lg:hidden anim-fade-down"
         >
           {/* User Header */}
           {authenticated && (

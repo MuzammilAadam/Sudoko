@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import DoodleBackground from '../components/DoodleBackground';
 import {
   Grid3x3,
   Users,
@@ -14,16 +15,35 @@ import {
   Layers,
   Activity,
   Plus,
-  HelpCircle,
-  BarChart3,
   Swords,
   CheckCircle2,
 } from 'lucide-react';
+
+function useScrollReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+}
 
 export default function Home() {
   const navigate = useNavigate();
   const [joinCode, setJoinCode] = useState('');
   const [selectedHeroCell, setSelectedHeroCell] = useState(40); // center cell highlighted in hero
+
+  useScrollReveal();
 
   const handleJoinSubmit = (e) => {
     e.preventDefault();
@@ -49,10 +69,12 @@ export default function Home() {
   const selectedCol = selectedHeroCell % 9;
 
   return (
-    <div style={{ minHeight: '100vh', background: '#FFFBF0', color: '#0A0A0A' }}>
+    <div style={{ minHeight: '100vh', background: '#FFFBF0', color: '#0A0A0A', position: 'relative', overflowX: 'hidden' }}>
+      {/* Background Doodles */}
+      <DoodleBackground variant="home" />
       
       {/* Container wrapper */}
-      <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '32px 16px 64px' }}>
+      <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '32px 16px 64px', position: 'relative', zIndex: 1 }}>
 
         {/* ============================================================ */}
         {/* 1. HERO SECTION                                              */}
@@ -71,6 +93,7 @@ export default function Home() {
           <div>
             {/* Tag Badge */}
             <div
+              className="anim-fade-up"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -93,6 +116,7 @@ export default function Home() {
 
             {/* Main Headline */}
             <h1
+              className="anim-fade-up anim-delay-1"
               style={{
                 fontFamily: "'Space Mono', monospace",
                 fontWeight: 900,
@@ -122,6 +146,7 @@ export default function Home() {
 
             {/* Subtitle Line */}
             <p
+              className="anim-fade-up anim-delay-2"
               style={{
                 fontFamily: "'Space Grotesk', sans-serif",
                 fontWeight: 800,
@@ -136,6 +161,7 @@ export default function Home() {
 
             {/* Secondary Description */}
             <p
+              className="anim-fade-up anim-delay-2"
               style={{
                 fontSize: '16px',
                 color: '#4B5563',
@@ -149,7 +175,7 @@ export default function Home() {
             </p>
 
             {/* Quick Hero Badge Stats */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+            <div className="anim-fade-up anim-delay-3" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
               <div
                 style={{
                   background: 'white',
@@ -204,10 +230,30 @@ export default function Home() {
                 <span>GLOBAL RANKINGS</span>
               </div>
             </div>
+
+            {/* Animated scroll-hint */}
+            <div
+              className="anim-float"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                marginTop: '24px',
+                fontSize: '12px',
+                fontWeight: 800,
+                color: '#6B7280',
+                letterSpacing: '1px',
+              }}
+            >
+              <svg width="16" height="20" viewBox="0 0 16 20" fill="none">
+                <path d="M8 2 L8 16 M3 11 L8 16 L13 11" stroke="#0A0A0A" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              <span>SCROLL TO EXPLORE ARENA</span>
+            </div>
           </div>
 
           {/* Hero Visual Sudoku Board Right */}
-          <div style={{ position: 'relative' }}>
+          <div className="anim-fade-up anim-delay-2" style={{ position: 'relative' }}>
             {/* Card Background Container */}
             <div
               style={{
@@ -408,10 +454,45 @@ export default function Home() {
                   fontSize: '12px',
                   boxShadow: '4px 4px 0 #0A0A0A',
                   transform: 'rotate(4deg)',
+                  zIndex: 5,
                 }}
               >
                 INTERACTIVE PREVIEW
               </div>
+
+              {/* Bottom-left decorative doodle */}
+              <div
+                className="anim-float-slow"
+                style={{
+                  position: 'absolute',
+                  bottom: '-14px',
+                  left: '-14px',
+                  width: '32px',
+                  height: '32px',
+                  background: '#22C55E',
+                  border: '3px solid #0A0A0A',
+                  borderRadius: '50%',
+                  boxShadow: '3px 3px 0 #0A0A0A',
+                  zIndex: 5,
+                }}
+              />
+              {/* Top-left small decorative square */}
+              <div
+                className="anim-float"
+                style={{
+                  position: 'absolute',
+                  top: '-10px',
+                  left: '30px',
+                  width: '20px',
+                  height: '20px',
+                  background: '#FFD60A',
+                  border: '2.5px solid #0A0A0A',
+                  borderRadius: '6px',
+                  boxShadow: '2.5px 2.5px 0 #0A0A0A',
+                  transform: 'rotate(15deg)',
+                  zIndex: 5,
+                }}
+              />
             </div>
           </div>
         </section>
@@ -420,7 +501,7 @@ export default function Home() {
         {/* 2. PRIMARY GAME ACTIONS                                      */}
         {/* ============================================================ */}
         <section style={{ marginBottom: '64px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '28px' }}>
+          <div className="reveal" style={{ textAlign: 'center', marginBottom: '28px' }}>
             <h2
               style={{
                 fontFamily: "'Space Mono', monospace",
@@ -458,7 +539,7 @@ export default function Home() {
                 justifyContent: 'space-between',
                 transition: 'transform 0.15s ease, box-shadow 0.15s ease',
               }}
-              className="neo-action-card"
+              className="neo-action-card reveal anim-delay-1"
             >
               <div>
                 <div
@@ -564,7 +645,7 @@ export default function Home() {
                 justifyContent: 'space-between',
                 transition: 'transform 0.15s ease, box-shadow 0.15s ease',
               }}
-              className="neo-action-card"
+              className="neo-action-card reveal anim-delay-2"
             >
               <div>
                 <div
@@ -670,7 +751,7 @@ export default function Home() {
                 justifyContent: 'space-between',
                 transition: 'transform 0.15s ease, box-shadow 0.15s ease',
               }}
-              className="neo-action-card"
+              className="neo-action-card reveal anim-delay-3"
             >
               <div>
                 <div
@@ -769,7 +850,7 @@ export default function Home() {
         {/* 3. GAME MODE COLOR-BLOCK CARDS                               */}
         {/* ============================================================ */}
         <section style={{ marginBottom: '64px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '32px' }}>
+          <div className="reveal" style={{ textAlign: 'center', marginBottom: '32px' }}>
             <div
               style={{
                 display: 'inline-block',
@@ -808,6 +889,7 @@ export default function Home() {
           >
             {/* CARD 1: SOLO MODE (Orange) */}
             <div
+              className="reveal anim-delay-1"
               style={{
                 background: '#FFF7ED',
                 border: '3.5px solid #0A0A0A',
@@ -901,6 +983,7 @@ export default function Home() {
 
             {/* CARD 2: ONLINE (Yellow) */}
             <div
+              className="reveal anim-delay-2"
               style={{
                 background: '#FEFCE8',
                 border: '3.5px solid #0A0A0A',
@@ -975,6 +1058,7 @@ export default function Home() {
 
             {/* CARD 3: PRIVATE ROOM (Blue) */}
             <div
+              className="reveal anim-delay-3"
               style={{
                 background: '#EFF6FF',
                 border: '3.5px solid #0A0A0A',
@@ -1049,6 +1133,7 @@ export default function Home() {
 
             {/* CARD 4: LEADERBOARD & AWARDS (Pink) */}
             <div
+              className="reveal anim-delay-4"
               style={{
                 background: '#FDF2F8',
                 border: '3.5px solid #0A0A0A',
@@ -1127,6 +1212,7 @@ export default function Home() {
         {/* 4. LIVE MULTIPLAYER SECTION (VS DISPLAY & ROOM JOIN)          */}
         {/* ============================================================ */}
         <section
+          className="reveal"
           style={{
             background: 'white',
             border: '4px solid #0A0A0A',
@@ -1269,9 +1355,10 @@ export default function Home() {
 
             {/* VS Badge */}
             <div
+              className="anim-float-rotate"
               style={{
-                width: '56px',
-                height: '56px',
+                width: '58px',
+                height: '58px',
                 borderRadius: '50%',
                 background: '#FF3CAC',
                 color: 'white',
@@ -1283,7 +1370,6 @@ export default function Home() {
                 fontWeight: 900,
                 fontFamily: "'Space Mono', monospace",
                 fontSize: '1.25rem',
-                transform: 'rotate(-4deg)',
                 margin: '0 auto',
               }}
             >
@@ -1474,7 +1560,7 @@ export default function Home() {
         {/* 5. FEATURES SECTION                                          */}
         {/* ============================================================ */}
         <section style={{ marginBottom: '64px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '32px' }}>
+          <div className="reveal" style={{ textAlign: 'center', marginBottom: '32px' }}>
             <h2
               style={{
                 fontFamily: "'Space Mono', monospace",
@@ -1549,7 +1635,7 @@ export default function Home() {
                     boxShadow: '5px 5px 0 #0A0A0A',
                     transition: 'transform 0.15s ease',
                   }}
-                  className="neo-feature-card"
+                  className={`neo-feature-card reveal anim-delay-${Math.min(index + 1, 6)}`}
                 >
                   <div
                     style={{

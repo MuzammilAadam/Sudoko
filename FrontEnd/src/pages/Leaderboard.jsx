@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Trophy, Medal, Crown, Clock, AlertTriangle, Star, Loader2 } from 'lucide-react';
 import { fetchLeaderboard } from '../services/sudokuApi';
 import { clearAuth } from '../services/authApi';
+import DoodleBackground from '../components/DoodleBackground';
 
 const PODIUM_COLORS = ['#FFD60A', '#C0C0C0', '#CD7F32'];
 const PODIUM_ICONS = [<Crown size={28} key="crown" />, <Medal size={24} key="m1" />, <Medal size={22} key="m2" />];
@@ -63,12 +64,13 @@ export default function Leaderboard() {
   const top3 = filtered.slice(0, 3);
 
   return (
-    <main style={{ minHeight: '100vh', padding: '32px 16px 60px' }}>
-      <div style={{ maxWidth: '900px', margin: '0 auto' }}>
+    <main style={{ minHeight: '100vh', padding: '32px 16px 60px', position: 'relative', overflow: 'hidden' }}>
+      <DoodleBackground variant="game" />
+      <div style={{ maxWidth: '900px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
 
         {/* ── Page Title ── */}
-        <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <div style={{ fontSize: '3rem', marginBottom: '8px' }}>🏆</div>
+        <div className="anim-fade-up" style={{ textAlign: 'center', marginBottom: '40px' }}>
+          <div className="anim-trophy" style={{ fontSize: '3rem', marginBottom: '8px', display: 'inline-block' }}>🏆</div>
           <h1
             style={{
               fontFamily: "'Space Mono', monospace",
@@ -191,10 +193,12 @@ export default function Leaderboard() {
                   const username = entry?.username || entry?.player || 'Player';
                   const score = entry?.score ?? 0;
 
+                  const isFirst = rankVal === 1;
+
                   return (
                     <div
                       key={rankVal + '-' + username}
-                      className="neo-card"
+                      className={`neo-card anim-bounce-in anim-delay-${idx + 1}`}
                       style={{
                         padding: '20px 12px',
                         textAlign: 'center',
@@ -206,9 +210,13 @@ export default function Leaderboard() {
                         minHeight: height,
                         position: 'relative',
                         overflow: 'hidden',
+                        transform: isFirst ? 'scale(1.03)' : 'scale(1)',
+                        border: isFirst ? '3.5px solid #0A0A0A' : '3px solid #0A0A0A',
+                        boxShadow: isFirst ? '8px 8px 0 #0A0A0A' : '5px 5px 0 #0A0A0A',
                       }}
                     >
                       <div
+                        className={isFirst ? 'anim-trophy' : ''}
                         style={{
                           width: '52px',
                           height: '52px',

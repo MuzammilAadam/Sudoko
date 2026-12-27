@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { User, Mail, Lock, UserPlus, AlertCircle, CheckCircle, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { signup } from '../services/authApi';
+import DoodleBackground from '../components/DoodleBackground';
 
 export default function SignupPage() {
   const navigate = useNavigate();
@@ -121,13 +122,17 @@ export default function SignupPage() {
         alignItems: 'center',
         justifyContent: 'center',
         padding: '24px 16px',
+        position: 'relative',
+        overflow: 'hidden',
       }}
     >
-      <div style={{ width: '100%', maxWidth: '460px' }}>
+      <DoodleBackground variant="home" />
+      <div className="anim-fade-up" style={{ width: '100%', maxWidth: '460px', position: 'relative', zIndex: 1 }}>
 
         {/* ── Header badge ── */}
         <div style={{ textAlign: 'center', marginBottom: '28px' }}>
           <div
+            className="anim-wiggle"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -400,6 +405,7 @@ export default function SignupPage() {
               id="signup-submit-btn"
               type="submit"
               disabled={loading || success}
+              className="neo-btn-pop"
               style={{
                 width: '100%',
                 padding: '14px',

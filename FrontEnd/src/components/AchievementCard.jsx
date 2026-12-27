@@ -95,6 +95,7 @@ export default function AchievementCard({ achievement }) {
 
   return (
     <div
+      className={unlocked ? 'anim-fade-up neo-lift' : 'anim-fade-up'}
       style={{
         background: unlocked ? 'white' : '#F9FAFB',
         border: '3px solid #0A0A0A',

@@ -80,6 +80,16 @@ export async function makeMove(gameId, row, col, value) {
   });
 }
 
+export async function sendSudokuChat({ conversationId, gameId, message }) {
+  return request('/api/sudoku-chat', {
+    method: 'POST',
+    // The AI provider can be unavailable or reject a prompt independently of
+    // the user's login. Do not erase a valid session when that happens.
+    skipAuthRedirect: true,
+    body: JSON.stringify({ conversationId, gameId, message }),
+  });
+}
+
 /**
  * POST /api/scores
  * Submit completed game score to backend.

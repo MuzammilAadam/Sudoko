@@ -65,6 +65,10 @@ public class SecurityConfig {
                         .requestMatchers("/ws/**").permitAll()
                         .requestMatchers("/api/auth/**")
                         .permitAll()
+                        // The Sudoku coach can still use the optional authenticated
+                        // identity, but a stale/missing JWT must not block chat.
+                        .requestMatchers("/api/sudoku-chat")
+                        .permitAll()
 
                         // Protected APIs
                         .anyRequest()

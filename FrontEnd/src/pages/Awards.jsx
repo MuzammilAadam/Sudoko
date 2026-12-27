@@ -3,6 +3,7 @@ import { Award, Trophy, Loader2 } from 'lucide-react';
 import { fetchAllAchievements, fetchUserAchievements } from '../services/sudokuApi';
 import { getUserId, fetchCurrentUser } from '../services/authApi';
 import AchievementCard from '../components/AchievementCard';
+import DoodleBackground from '../components/DoodleBackground';
 
 // ── Backend standard definitions fallback ──────────────────────
 const BACKEND_STANDARD_ACHIEVEMENTS = [
@@ -131,15 +132,17 @@ export default function Awards() {
   });
 
   return (
-    <main style={{ minHeight: '100vh', padding: '32px 16px 60px' }}>
-      <div style={{ maxWidth: '980px', margin: '0 auto' }}>
+    <main style={{ minHeight: '100vh', padding: '32px 16px 60px', position: 'relative', overflow: 'hidden' }}>
+      <DoodleBackground variant="game" />
+      <div style={{ maxWidth: '980px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
 
         {/* Page header */}
-        <div style={{ textAlign: 'center', marginBottom: '32px' }}>
+        <div className="anim-fade-up" style={{ textAlign: 'center', marginBottom: '32px' }}>
           <div
+            className="anim-trophy"
             style={{
-              width: '64px',
-              height: '64px',
+              width: '68px',
+              height: '68px',
               borderRadius: '16px',
               border: '3px solid #0A0A0A',
               background: '#FFD60A',
@@ -150,7 +153,7 @@ export default function Awards() {
               boxShadow: '4px 4px 0 #0A0A0A',
             }}
           >
-            <Trophy size={32} color="#0A0A0A" />
+            <Trophy size={34} color="#0A0A0A" strokeWidth={2.5} />
           </div>
 
           <h1

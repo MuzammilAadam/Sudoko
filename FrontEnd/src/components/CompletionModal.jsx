@@ -41,10 +41,26 @@ export default function CompletionModal({
         justifyContent: 'center',
         zIndex: 100,
         padding: '16px',
+        animation: 'backdropFadeIn 0.3s ease forwards',
       }}
     >
+      <style>{`
+        @keyframes backdropFadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        @keyframes confettiFall {
+          0% { transform: rotate(0deg) translateY(-20px); opacity: 1; }
+          100% { transform: rotate(720deg) translateY(200px); opacity: 0; }
+        }
+        @keyframes modalSlideUp {
+          from { opacity: 0; transform: translateY(40px) scale(0.95); }
+          to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+      `}</style>
+
       <div
-        className="neo-card animate-bounce-in"
+        className="neo-card"
         style={{
           background: 'white',
           padding: '36px 28px',
@@ -55,8 +71,36 @@ export default function CompletionModal({
           overflow: 'hidden',
           border: '3.5px solid #0A0A0A',
           boxShadow: '8px 8px 0 #0A0A0A',
+          animation: 'modalSlideUp 0.45s cubic-bezier(0.34,1.56,0.64,1) forwards',
         }}
       >
+        {/* Confetti particles */}
+        {[
+          { color: '#FFD60A', left: '10%', delay: '0s',    size: 10 },
+          { color: '#FF3CAC', left: '25%', delay: '0.1s',  size: 8  },
+          { color: '#22C55E', left: '40%', delay: '0.05s', size: 12 },
+          { color: '#2563EB', left: '55%', delay: '0.15s', size: 9  },
+          { color: '#F97316', left: '70%', delay: '0.08s', size: 11 },
+          { color: '#7C3AED', left: '85%', delay: '0.12s', size: 8  },
+          { color: '#FFD60A', left: '60%', delay: '0.2s',  size: 7  },
+          { color: '#FF3CAC', left: '15%', delay: '0.18s', size: 10 },
+        ].map((c, i) => (
+          <div key={i} style={{
+            position: 'absolute',
+            top: 0,
+            left: c.left,
+            width: `${c.size}px`,
+            height: `${c.size}px`,
+            background: c.color,
+            border: '1.5px solid #0A0A0A',
+            borderRadius: '2px',
+            animation: `confettiFall 1.2s ease-out ${c.delay} forwards`,
+            transform: 'rotate(45deg)',
+            pointerEvents: 'none',
+            zIndex: 10,
+          }} />
+        ))}
+
         {/* Top colorful stripe decoration */}
         <div
           style={{
@@ -71,6 +115,7 @@ export default function CompletionModal({
 
         {/* Trophy Icon */}
         <div
+          className="anim-trophy"
           style={{
             width: '80px',
             height: '80px',
@@ -222,6 +267,7 @@ export default function CompletionModal({
           <button
             id="completion-play-again-btn"
             onClick={onNewGame}
+            className="neo-btn-pop"
             style={{
               width: '100%',
               padding: '14px',

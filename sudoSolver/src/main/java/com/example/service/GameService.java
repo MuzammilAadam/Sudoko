@@ -190,6 +190,11 @@ public class GameService {
         );
     }
 
+    /** Read-only lookup used by the Sudoku assistant. */
+    public Game getGame(String gameId) {
+        return games.get(gameId);
+    }
+
     private boolean isCompleted(int[][] board) {
 
         for (int row = 0; row < 9; row++) {

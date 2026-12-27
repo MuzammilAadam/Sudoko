@@ -8,6 +8,8 @@ import GameOverModal from '../components/GameOverModal';
 import CompletionModal from '../components/CompletionModal';
 import AchievementModal from '../components/AchievementModal';
 import LevelUpModal from '../components/LevelUpModal';
+import DoodleBackground from '../components/DoodleBackground';
+import SudokuChatbot from '../components/SudokuChatbot';
 import { createGame, makeMove, submitScore } from '../services/sudokuApi';
 import { getUserLevel, storeUserXPAndLevel } from '../services/authApi';
 import { Loader2, AlertCircle, Zap } from 'lucide-react';
@@ -32,6 +34,8 @@ const INITIAL_STATE = {
   notes: {},           // { 'r-c': Set<number> }
   history: [],         // array of previousBoard snapshots for undo
 };
+
+const GAME_NOT_SAVED_MESSAGE = "it can't be save";
 
 // Compute remaining count for each digit 1-9 on a board
 function computeRemainingCounts(board) {
@@ -127,6 +131,12 @@ export default function GamePage() {
 
   // ─── Create new game ─────────────────────────────────────────
   const handleNewGame = useCallback(async (difficultyOverride) => {
+    // Do not replace an unfinished puzzle. Its progress has not been saved yet.
+    if (state.gameStatus === 'ACTIVE' || state.gameStatus === 'PAUSED') {
+      alert(GAME_NOT_SAVED_MESSAGE);
+      return;
+    }
+
     setLoading(true);
     setApiError(null);
     setSubmittedScore(null);
@@ -156,11 +166,25 @@ export default function GamePage() {
     } finally {
       setLoading(false);
     }
-  }, [state.difficulty]);
+  }, [state.difficulty, state.gameStatus]);
 
   // ─── Difficulty change ───────────────────────────────────────
   const handleDifficultyChange = (diff) => {
+    if (state.gameStatus === 'ACTIVE' || state.gameStatus === 'PAUSED') {
+      alert(GAME_NOT_SAVED_MESSAGE);
+      return;
+    }
     setState((prev) => ({ ...prev, difficulty: diff }));
+  };
+
+  const handleDifficultySelection = (diff) => {
+    if (state.gameStatus === 'ACTIVE' || state.gameStatus === 'PAUSED') {
+      alert(GAME_NOT_SAVED_MESSAGE);
+      return;
+    }
+
+    handleDifficultyChange(diff);
+    handleNewGame(diff);
   };
 
   // ─── Cell selection ──────────────────────────────────────────
@@ -324,8 +348,9 @@ export default function GamePage() {
   const remainingCounts = computeRemainingCounts(currentBoard);
 
   return (
-    <main style={{ minHeight: '100vh', padding: '24px 16px 40px' }}>
-      <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+    <main style={{ minHeight: '100vh', padding: '24px 16px 40px', position: 'relative', overflow: 'hidden' }}>
+      <DoodleBackground variant="game" />
+      <div style={{ maxWidth: '1100px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
 
         {/* ── API Error banner ── */}
         {apiError && (
@@ -545,7 +570,7 @@ export default function GamePage() {
               {/* Difficulty selector (compact during game) */}
               <DifficultySelector
                 selected={difficulty}
-                onChange={(d) => { handleDifficultyChange(d); handleNewGame(d); }}
+                onChange={handleDifficultySelection}
                 disabled={loading}
               />
 
@@ -704,6 +729,8 @@ export default function GamePage() {
           onNewGame={() => handleNewGame(difficulty)}
         />
       )}
+
+      <SudokuChatbot gameId={state.gameId} />
 
       {/* Responsive layout styles injected inline */}
       <style>{`

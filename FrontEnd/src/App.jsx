@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import ProtectedRoute from './components/ProtectedRoute';
+import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
 import Game from './pages/Game';
 import Multiplayer from './pages/Multiplayer';
@@ -35,6 +36,7 @@ function AppLayout() {
         <Route path="/awards" element={<ProtectedRoute><Awards /></ProtectedRoute>} />
         <Route path="/rules" element={<ProtectedRoute><Rules /></ProtectedRoute>} />
       </Routes>
+      <ScrollToTop />
     </>
   );
 }

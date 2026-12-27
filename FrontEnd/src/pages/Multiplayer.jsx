@@ -4,6 +4,7 @@ import SudokuBoard from '../components/SudokuBoard';
 import NumberPad from '../components/NumberPad';
 import MultiplayerResultModal from '../components/MultiplayerResultModal';
 import { SudokuSearchGrid, MatchFoundTransition } from '../components/MatchmakingAnimation';
+import DoodleBackground from '../components/DoodleBackground';
 import { createMultiplayerRoom } from '../services/multiplayerApi';
 import { useMultiplayerSocket } from '../hooks/useMultiplayerSocket';
 import { useMatchmakingSocket } from '../hooks/useMatchmakingSocket';
@@ -320,8 +321,9 @@ export default function MultiplayerPage() {
   const boardDisabled = gameFinished || !isConnected || waitingForOpponent;
 
   return (
-    <main style={{ minHeight: '100vh', padding: '24px 16px 40px' }}>
-      <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+    <main style={{ minHeight: '100vh', padding: '24px 16px 40px', position: 'relative', overflow: 'hidden' }}>
+      <DoodleBackground variant="game" />
+      <div style={{ maxWidth: '1100px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
 
         {/* ── Room Error Banner ── */}
         {(roomError || connectionError) && (

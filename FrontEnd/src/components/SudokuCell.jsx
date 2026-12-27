@@ -30,7 +30,7 @@ export default function SudokuCell({
 }) {
   const ref = useRef(null);
 
-  // Remove animation class after it finishes
+  // Remove animation class after it finishes (legacy animClass prop)
   useEffect(() => {
     if (animClass && ref.current) {
       const el = ref.current;
@@ -39,6 +39,35 @@ export default function SudokuCell({
       el.addEventListener('animationend', onEnd, { once: true });
     }
   }, [animClass]);
+
+  // Number placement animation: scale pop when value is placed
+  useEffect(() => {
+    if (value !== 0 && ref.current && !isGiven) {
+      ref.current.classList.add('anim-number-fill');
+      const timer = setTimeout(() => ref.current?.classList.remove('anim-number-fill'), 400);
+      return () => clearTimeout(timer);
+    }
+  }, [value, isGiven]);
+
+  // Selected cell pulse animation
+  useEffect(() => {
+    if (isSelected && ref.current) {
+      ref.current.classList.add('animate-pop');
+      const timer = setTimeout(() => ref.current?.classList.remove('animate-pop'), 300);
+      return () => clearTimeout(timer);
+    }
+  }, [isSelected]);
+
+  // Error cell shake animation
+  useEffect(() => {
+    if (isError && ref.current) {
+      ref.current.classList.remove('animate-shake');
+      void ref.current.offsetWidth; // force reflow
+      ref.current.classList.add('animate-shake');
+      const timer = setTimeout(() => ref.current?.classList.remove('animate-shake'), 500);
+      return () => clearTimeout(timer);
+    }
+  }, [isError]);
 
   // ── Border logic: thicker on 3×3 box boundaries ──
   const borderRight = (col + 1) % 3 === 0 && col !== 8 ? '3px solid #0A0A0A' : '1px solid #d4c9a8';
@@ -60,10 +89,14 @@ export default function SudokuCell({
   // ── Font size (responsive) ──
   const fontSize = 'clamp(14px, 2.2vw, 22px)';
 
+  // ── Given cell entrance delay ──
+  const entranceDelay = isGiven ? `${(row * 9 + col) * 8}ms` : '0ms';
+
   return (
     <div
       ref={ref}
       onClick={onClick}
+      className={isGiven ? 'anim-fade-in' : ''}
       style={{
         aspectRatio: '1',
         display: 'flex',
@@ -76,8 +109,10 @@ export default function SudokuCell({
         borderLeft: col === 0 ? 'none' : 'none',
         borderTop: row === 0 ? 'none' : 'none',
         position: 'relative',
-        transition: 'background 0.12s ease',
+        transition: 'background 0.12s ease, transform 0.1s ease, box-shadow 0.1s ease',
         userSelect: 'none',
+        animationDelay: entranceDelay,
+        animationFillMode: 'both',
       }}
       role="button"
       tabIndex={isGiven ? -1 : 0}
