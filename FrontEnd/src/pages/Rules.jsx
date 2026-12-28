@@ -52,7 +52,6 @@ export default function Rules() {
 
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <div style={{ fontSize: '3rem', marginBottom: '8px' }}>📖</div>
           <h1
             style={{
               fontFamily: "'Space Mono', monospace",
@@ -208,7 +207,7 @@ export default function Rules() {
         {/* Tips section */}
         <div className="neo-card" style={{ padding: '28px', background: '#F5EED8' }}>
           <h2 style={{ fontWeight: 800, fontSize: '1.1rem', marginBottom: '20px' }}>
-            🧠 Strategy Tips
+             Strategy Tips
           </h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {TIPS.map((t) => (

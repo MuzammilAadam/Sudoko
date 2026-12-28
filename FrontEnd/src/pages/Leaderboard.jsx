@@ -70,7 +70,6 @@ export default function Leaderboard() {
 
         {/* ── Page Title ── */}
         <div className="anim-fade-up" style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <div className="anim-trophy" style={{ fontSize: '3rem', marginBottom: '8px', display: 'inline-block' }}>🏆</div>
           <h1
             style={{
               fontFamily: "'Space Mono', monospace",
