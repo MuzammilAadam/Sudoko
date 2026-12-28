@@ -740,3 +740,15 @@ body {
 .sudoku-chat-form button { width: 42px; border: 2px solid var(--black); border-radius: 8px; background: var(--blue); color: white; cursor: pointer; }
 .sudoku-chat-form button:disabled, .sudoku-chat-suggestions button:disabled { opacity: .5; cursor: not-allowed; }
 @media (max-width: 640px) { .sudoku-chat-fab { right: 14px; bottom: 14px; } .sudoku-chat-panel { right: 14px; bottom: 70px; } .sudoku-chat-fab span { display: none; } }
+
+.sudoku-chat-form button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.sudoku-chat-form button svg {
+  display: block;
+  flex-shrink: 0;
+}

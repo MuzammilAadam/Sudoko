@@ -43,7 +43,7 @@ export default function SudokuChatbot({ gameId }) {
           <div className="sudoku-chat-suggestions">{suggestions.map((suggestion) => <button key={suggestion} onClick={() => send(suggestion)} disabled={busy}>{suggestion}</button>)}</div>
           <form className="sudoku-chat-form" onSubmit={(event) => { event.preventDefault(); send(); }}>
             <input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask your Sudoku coach…" disabled={busy || !gameId} />
-            <button type="submit" aria-label="Send" disabled={busy || !input.trim() || !gameId}><Send size={18} /></button>
+            <button className='items-center justify-center' type="submit" aria-label="Send" disabled={busy || !input.trim() || !gameId}><Send size={18} /></button>
           </form>
         </section>
       )}
